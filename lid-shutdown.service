@@ -1,0 +1,9 @@
+Unit]
+Description=Shutdown laptop if lid is closed for 20 minutes
+After=network.target
+[Service]
+Type=simple
+ExecStart=/bin/bash -c 'while true; do /usr/local/bin/lid_shutdown.sh; sleep 60; done'
+Restart=always
+[Install]
+WantedBy=multi-user.target
